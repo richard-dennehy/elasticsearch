@@ -71,7 +71,7 @@ module org.elasticsearch.security {
     exports org.elasticsearch.xpack.security.action.stats to org.elasticsearch.server;
     exports org.elasticsearch.xpack.security.operator to org.elasticsearch.internal.operator, org.elasticsearch.internal.security;
     exports org.elasticsearch.xpack.security.authz to org.elasticsearch.internal.security;
-    exports org.elasticsearch.xpack.security.authc to org.elasticsearch.xcontent, org.elasticsearch.internal.security;
+    exports org.elasticsearch.xpack.security.authc to org.elasticsearch.xcontent, org.elasticsearch.internal.security, org.elasticsearch.cloud.security;
     exports org.elasticsearch.xpack.security.authc.saml to org.elasticsearch.internal.security;
     exports org.elasticsearch.xpack.security.logging to org.elasticsearch.server;
     exports org.elasticsearch.xpack.security.authc.support to org.elasticsearch.internal.security;
@@ -83,7 +83,7 @@ module org.elasticsearch.security {
     exports org.elasticsearch.xpack.security.transport to org.elasticsearch.internal.security;
     exports org.elasticsearch.xpack.security.audit to org.elasticsearch.internal.security;
     exports org.elasticsearch.xpack.security.audit.logfile to org.elasticsearch.internal.security;
-    exports org.elasticsearch.xpack.security.metric to org.elasticsearch.internal.security;
+    exports org.elasticsearch.xpack.security.metric to org.elasticsearch.internal.security, org.elasticsearch.cloud.security;
 
     provides ActionLoggingFieldsProvider with SecurityActionLoggingFieldsProvider;
 

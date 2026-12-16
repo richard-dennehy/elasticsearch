@@ -1,0 +1,29 @@
+/*
+ * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
+ * or more contributor license agreements. Licensed under the Elastic License
+ * 2.0; you may not use this file except in compliance with the Elastic License
+ * 2.0.
+ */
+
+apply plugin: 'elasticsearch.internal-es-plugin'
+apply plugin: 'elasticsearch.publish'
+apply plugin: 'elasticsearch.internal-java-rest-test'
+
+esplugin {
+  name = 'x-pack-cloud-security'
+  description = 'Shared cloud authentication support and optional ECH UIAM integration'
+  classname = 'org.elasticsearch.xpack.security.cloud.CloudSecurityPlugin'
+  extendedPlugins = ['x-pack-security']
+}
+
+base {
+  archivesName = 'x-pack-cloud-security'
+}
+
+dependencies {
+  compileOnly project(':x-pack:plugin:core')
+  compileOnly project(':x-pack:plugin:security')
+  testImplementation(testArtifact(project(':x-pack:plugin:core')))
+  testImplementation "org.elasticsearch:mocksocket:${versions.mocksocket}"
+  javaRestTestImplementation(testArtifact(project(':x-pack:plugin:core')))
+}

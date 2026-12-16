@@ -1,0 +1,6 @@
+org.elasticsearch.cloud.security:
+  - files:
+      # UniversalIamSslConfig loads certificates and key stores from the node configuration.
+      - relative_path: ""
+        relative_to: config
+        mode: read
